@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personalized student profile and learning progress counters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the student." },
+        "displayName": { "type": "string", "description": "Student display name (1..60 chars)." },
+        "gradeLevel": { "type": "string", "description": "Class, grade, or exam track (1..40 chars)." },
+        "preferredLanguage": { "type": "string", "enum": ["English", "Hindi", "Hinglish"], "description": "Preferred explanation language." },
+        "explanationStyle": { "type": "string", "enum": ["Step-by-Step", "Simple & Visual", "Concise Exam-Ready", "Deep Conceptual"], "description": "Preferred AI teaching style." },
+        "subjects": { "type": "array", "description": "List of subjects of interest (up to 12)." },
+        "dailyGoalMinutes": { "type": "integer", "description": "Daily study goal in minutes (5..600)." },
+        "totalQuizzesCompleted": { "type": "integer", "description": "Count of completed quizzes." },
+        "totalQuestionsAsked": { "type": "integer", "description": "Count of AI questions asked." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId", "displayName", "gradeLevel", "preferredLanguage", "explanationStyle",
+        "subjects", "dailyGoalMinutes", "totalQuizzesCompleted", "totalQuestionsAsked",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "An AI learning chat session owned by a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Conversation title (1..120 chars)." },
+        "subject": { "type": "string", "description": "Academic subject tag (1..50 chars)." },
+        "mode": { "type": "string", "description": "Learning mode used (1..40 chars)." },
+        "lastMessagePreview": { "type": "string", "description": "Preview of the latest message (<=300 chars)." },
+        "messageCount": { "type": "integer", "description": "Number of messages in the conversation." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId", "title", "subject", "mode", "lastMessagePreview",
+        "messageCount", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message turn inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "role": { "type": "string", "enum": ["user", "model"], "description": "Message author role." },
+        "text": { "type": "string", "description": "Message content (<=32000 chars)." },
+        "hasAttachment": { "type": "boolean", "description": "Whether an image or document was attached." },
+        "attachmentName": { "type": "string", "description": "Optional filename/label of the attachment." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." }
+      },
+      "required": ["userId", "role", "text", "hasAttachment", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "A generated practice quiz and student score record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Quiz topic title (1..120 chars)." },
+        "subject": { "type": "string", "description": "Subject (1..50 chars)." },
+        "gradeLevel": { "type": "string", "description": "Grade level (1..40 chars)." },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"], "description": "Difficulty tier." },
+        "totalQuestions": { "type": "integer", "description": "Total number of questions (1..30)." },
+        "score": { "type": "integer", "description": "Student score (0..totalQuestions)." },
+        "feedbackSummary": { "type": "string", "description": "AI evaluation feedback summary (<=1000 chars)." },
+        "weakTopics": { "type": "array", "description": "Topics needing improvement (up to 10)." },
+        "completed": { "type": "boolean", "description": "Terminal lock flag once quiz is submitted." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId", "title", "subject", "gradeLevel", "difficulty",
+        "totalQuestions", "score", "feedbackSummary", "weakTopics",
+        "completed", "createdAt", "updatedAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Saved AI-generated revision notes, summaries, translations, essays, or code lessons.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Note title (1..140 chars)." },
+        "subject": { "type": "string", "description": "Subject tag (1..50 chars)." },
+        "toolType": { "type": "string", "enum": ["Notes", "Summary", "Translation", "Writing", "Code"], "description": "Smart tool origin." },
+        "content": { "type": "string", "description": "Generated markdown/text content (1..32000 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "title", "subject", "toolType", "content", "createdAt", "updatedAt"]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "AI-generated personalized study schedule and task completion progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Plan title (1..120 chars)." },
+        "examOrGoal": { "type": "string", "description": "Target exam or learning goal (1..160 chars)." },
+        "dailyHours": { "type": "integer", "description": "Planned daily study hours (1..16)." },
+        "scheduleText": { "type": "string", "description": "Formatted study schedule (1..32000 chars)." },
+        "completedTasks": { "type": "integer", "description": "Number of completed milestones." },
+        "totalTasks": { "type": "integer", "description": "Total milestones in the plan." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId", "title", "examOrGoal", "dailyHours", "scheduleText",
+        "completedTasks", "totalTasks", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and learning stats scoped to userId."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "AI chat conversations owned by the student."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a student's conversation."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Practice quiz attempts and AI evaluations owned by the student."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Saved AI study notes and tool outputs owned by the student."
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlan" },
+      "description": "AI study schedules and goal trackers owned by the student."
+    }
+  }
+}

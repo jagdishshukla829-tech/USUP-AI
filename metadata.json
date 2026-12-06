@@ -1,0 +1,6 @@
+{
+  "name": "U S U P AI",
+  "description": "An advanced AI-powered educational assistant and learning companion for students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
